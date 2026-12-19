@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Search as SearchIcon } from "lucide-react";
 import {
   searchFoomaticRuntime,
@@ -177,9 +178,12 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     (query.trim().length > 0 &&
       (flatResults.length > 0 || !!foomaticError || !loading));
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[15vh]">
-      <div className="absolute inset-0 bg-black/20" onClick={onClose} />
+      <div
+        className="absolute inset-0 bg-black/[0.55] backdrop-blur-[5px] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150"
+        onClick={onClose}
+      />
 
       <div className="relative flex w-full max-w-[42rem] flex-col overflow-hidden rounded-[24px] bg-[#1e1e1e]/80 shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_rgba(0,0,0,0.5)] backdrop-blur-[60px]">
         <div className="relative flex items-center gap-3 px-4 py-3">
@@ -337,6 +341,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
